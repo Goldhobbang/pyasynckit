@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyasynckit"
+version = "0.1.0"
+description = "Zero-dependency async and concurrency utilities for Python."
+readme = "README.md"
+requires-python = ">=3.8"
+# The published library intentionally has no runtime third-party dependencies.
+dependencies = []
+license = { text = "MIT" }
+authors = [
+    { name = "pyasynckit contributors" },
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Documentation = "https://github.com/Goldhobbang/pyasynckit#readme"
+Source = "https://github.com/Goldhobbang/pyasynckit"
+Issues = "https://github.com/Goldhobbang/pyasynckit/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0,<9",
+    "pytest-asyncio>=0.20,<1.0",
+    "pytest-cov>=4.0,<6",
+]
+docs = [
+    "sphinx>=5.0",
+    "furo>=2022.12.7",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--strict-markers --strict-config"
+
+[tool.coverage.run]
+branch = true
+source = ["pyasynckit"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = false
