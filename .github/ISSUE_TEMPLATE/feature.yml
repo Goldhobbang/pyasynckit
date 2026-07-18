@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a new utility or change to an existing one.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Describe the problem first, then the proposed solution. The
+        project favours small, composable primitives.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Sketch of the API you have in mind.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing libraries that solve this today, and why they
+        are not a good fit.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context

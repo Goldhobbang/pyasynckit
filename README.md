@@ -23,6 +23,26 @@ bots, data pipelines, and services that need predictable async behaviour.
 - **Readable defaults.** A policy should be obvious in a code review without
   requiring a large configuration framework.
 
+## Compared to existing libraries
+
+The Python ecosystem already has mature alternatives for most of these
+problems. Reach for the existing library when you want its full feature
+surface; reach for `pyasynckit` when you want a small, zero-dep, single
+import.
+
+| Need | Established library | pyasynckit |
+|---|---|---|
+| Retry with backoff | [`tenacity`](https://github.com/jd/tenacity), [`backoff`](https://github.com/litl/backoff) | `Retry` — small, async-only, deterministic via injectable `sleep` / `random_fn` |
+| Async stream / queue / parallel | [`aiostream`](https://github.com/vxgmichel/aiostream) | Planned `Queue` + `parallel` (M2) |
+| Rate limiting | [`asyncio-throttle`](https://github.com/abersheeran/asyncio-throttle), [`aiolimiter`](https://github.com/mjpieters/aiolimiter) | Planned `Throttler` (M1) |
+| Async memoize / cache | [`async-lru`](https://github.com/aio-libs/async-lru), [`cachetools`](https://github.com/tkem/cachetools) | Planned `memoize` (M3) |
+| Timeout / deadline | [`async-timeout`](https://github.com/aio-libs/async-timeout) | Planned `timeout` / `deadline` (M1) |
+
+The differentiator is **composability** (every primitive shares the same
+async-context-manager shape and injectable clock) and **deterministic
+testability** (no time, randomness, or scheduling is hidden behind
+`asyncio` internals).
+
 ## Installation
 
 Install the published package once it is available on PyPI:

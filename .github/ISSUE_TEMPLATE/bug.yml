@@ -1,0 +1,48 @@
+name: Bug report
+description: Report unexpected behaviour or a failure in pyasynckit.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug. Please fill in the
+        template below so maintainers can reproduce and fix it quickly.
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Output of `python --version`.
+    validations:
+      required: true
+  - type: input
+    id: pyasynckit-version
+    attributes:
+      label: pyasynckit version
+      description: Output of `python -c "import pyasynckit; print(pyasynckit.__version__)"`.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Smallest code that triggers the bug.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Stack traces, logs, related issues, anything else useful.

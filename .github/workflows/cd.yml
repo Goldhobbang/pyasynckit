@@ -12,11 +12,8 @@ concurrency:
 
 jobs:
   test:
-    name: test (non-blocking during bootstrap)
+    name: test
     runs-on: ubuntu-latest
-    # Remove this after the test suite is established to make test failures
-    # block releases. Until then, this job is informative rather than a gate.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,20 +21,12 @@ jobs:
           python-version: "3.12"
       - name: Install development dependencies
         run: python -m pip install -e ".[dev]"
-      - name: Run tests when present
-        if: ${{ hashFiles('tests/**/*.py') != '' }}
-        # Retain this continue-on-error only while tests are being bootstrapped.
-        continue-on-error: true
-        run: python -m pytest
-      - name: Explain skipped tests
-        if: ${{ hashFiles('tests/**/*.py') == '' }}
-        run: echo "No tests found; continuing with the package build."
+      - name: Run tests
+        run: python -m pytest --cov
 
   build:
     name: build distributions
     needs: test
-    # The test job is deliberately non-blocking at this early project stage.
-    if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

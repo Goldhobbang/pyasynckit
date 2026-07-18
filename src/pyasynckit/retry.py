@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Retry failed asynchronous operations with configurable backoff.
 
 The module deliberately relies only on the Python standard library.  A
